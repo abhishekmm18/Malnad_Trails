@@ -1,0 +1,85 @@
+<app-navbar />
+<main class="enquiry-page">
+  <div class="enquiry-shell">
+    <a routerLink="/" class="back">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Back to home
+    </a>
+    @if (reference()) {
+      <section class="confirmation" role="status">
+        <p class="eyebrow">Enquiry received</p>
+        <h1>Thank you for your enquiry.</h1>
+        <p>Your reference number is</p>
+        <strong class="reference">{{ reference() }}</strong>
+        <p>Keep this number for your records. Our team will contact you to discuss availability and pricing.</p>
+        <a class="button button-earth" routerLink="/">Return to home</a>
+      </section>
+    } @else {
+      <section class="form-panel" aria-labelledby="enquiry-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Plan your adventure</p>
+        <h1 id="enquiry-title">Adventure enquiry</h1>
+        <p class="intro">Tell us a little about your trip to Malnad.</p>
+        @if (selectedAdventure; as trip) { <p class="hint">Enquiry for {{ trip.name }}</p> }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label for="name">Your name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="name" formControlName="name" autocomplete="name" maxlength="100" required
+              [attr.aria-invalid]="!!fieldError('name')" [attr.aria-describedby]="fieldError('name') ? 'name-error' : null" />
+            @if (fieldError('name'); as message) { <p id="name-error" class="error">{{ message }}</p> }
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="phone" formControlName="phone" type="tel" autocomplete="tel" maxlength="21" placeholder="+91" required
+              [attr.aria-invalid]="!!fieldError('phone')" [attr.aria-describedby]="fieldError('phone') ? 'phone-privacy phone-error' : 'phone-privacy'" />
+            <p id="phone-privacy" class="hint">We’ll only use your phone number to contact you about this enquiry.</p>
+            @if (fieldError('phone'); as message) { <p id="phone-error" class="error">{{ message }}</p> }
+          </div>
+          <div class="field">
+            <label for="experience">Experience <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="experience" formControlName="experience" required
+              [attr.aria-invalid]="!!fieldError('experience')" [attr.aria-describedby]="fieldError('experience') ? 'experience-error' : null">
+              <option value="">Choose an experience</option>
+              @for (choice of choices; track choice.id) { <option [value]="choice.id">{{ choice.label }}</option> }
+            </select>
+            @if (fieldError('experience'); as message) { <p id="experience-error" class="error">{{ message }}</p> }
+          </div>
+          <div class="field">
+            <label for="date">Preferred date <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="date" formControlName="preferredDate" type="date" [min]="today" required
+              [attr.aria-invalid]="!!fieldError('preferredDate')" [attr.aria-describedby]="fieldError('preferredDate') ? 'date-error' : null" />
+            @if (fieldError('preferredDate'); as message) { <p id="date-error" class="error">{{ message }}</p> }
+          </div>
+          <div class="field">
+            <label for="group">Group size <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="group" formControlName="groupSize" type="number" min="1" max="100" step="1" required
+              [attr.aria-invalid]="!!fieldError('groupSize')" [attr.aria-describedby]="fieldError('groupSize') ? 'group-error' : null" />
+            @if (fieldError('groupSize'); as message) { <p id="group-error" class="error">{{ message }}</p> }
+          </div>
+          @if (form.controls.experience.value === 'own-4x4') {
+            <div class="field">
+              <label for="vehicle">Vehicle make and model <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="vehicle" formControlName="vehicle" maxlength="100" required
+                [attr.aria-invalid]="!!fieldError('vehicle')" [attr.aria-describedby]="fieldError('vehicle') ? 'vehicle-error' : null" />
+              @if (fieldError('vehicle'); as message) { <p id="vehicle-error" class="error">{{ message }}</p> }
+            </div>
+            <p class="hint">Additional charges apply. Route access, vehicle eligibility and pricing are confirmed during enquiry.</p>
+          }
+          <div class="field">
+            <label for="notes">Trip preferences (optional)</label>
+            <textarea id="notes" formControlName="notes" maxlength="500" rows="3"
+              [attr.aria-invalid]="!!fieldError('notes')" [attr.aria-describedby]="fieldError('notes') ? 'notes-error' : null"></textarea>
+            @if (fieldError('notes'); as message) { <p id="notes-error" class="error">{{ message }}</p> }
+          </div>
+          @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+          <button class="button button-earth" type="submit" [disabled]="sending()">
+            {{ sending() ? 'Submitting…' : 'Submit enquiry' }}
+          </button>
+          <p class="hint">Submitting an enquiry does not confirm a booking. Our team will contact you to discuss availability and pricing.</p>
+        </form>
+      </section>
+    }
+  </div>
+</main>
+<app-footer />

@@ -1,0 +1,40 @@
+<section id="experiences" class="adventures" aria-labelledby="adventures-title">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Discover Malnad</p>
+        <h2 id="adventures-title">Popular Adventures</h2>
+      </div>
+      <p class="section-intro">Find a place to explore with your own group.</p>
+    </div>
+    <div class="adventure-grid">
+      @for (adventure of adventures; track adventure.slug) {
+        <article class="adventure-card">
+          <div class="photo">
+            <img [src]="adventure.images[0].src" [alt]="adventure.images[0].alt" loading="lazy" />
+            @if (adventure.imageIsIllustrative) { <span class="caption">Malnad landscape · illustrative</span> }
+          </div>
+          <div class="copy">
+            <p class="location">{{ adventure.location }}</p>
+            <h3>{{ adventure.name }}</h3>
+            <p>{{ adventure.description }}</p>
+            <p class="capacity">Up to {{ adventure.maxSeatedPassengers }} passengers per jeep</p>
+            <div class="price">
+              <div class="price-line">
+                @if (adventure.discountedPrice; as discounted) {
+                  <del aria-label="Regular price">₹{{ adventure.basePrice | number }}</del>
+                  <strong aria-label="Discounted price">₹{{ discounted | number }}</strong>
+                  <span class="discount">{{ (100 * (adventure.basePrice - discounted) / adventure.basePrice) | number:'1.0-1' }}% off</span>
+                } @else {
+                  <strong>₹{{ adventure.basePrice | number }}</strong>
+                }
+              </div>
+              <p class="price-caption">Per jeep from base camp</p>
+            </div>
+            <a class="button button-earth" [routerLink]="['/adventures', adventure.slug]">Explore details <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

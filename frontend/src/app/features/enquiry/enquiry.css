@@ -1,0 +1,23 @@
+.enquiry-page { background: var(--cream); padding: clamp(24px, 5vw, 72px) var(--gutter); }
+.enquiry-shell { max-width: 650px; margin: auto; }
+.back { display: inline-flex; min-height: 44px; align-items: center; color: var(--forest); font-weight: 650; }
+.form-panel, .confirmation { background: white; border: 1px solid #183c3020; border-radius: 22px; padding: clamp(20px, 4vw, 42px); }
+h1 { color: var(--forest); font: 500 clamp(36px, 5vw, 58px)/1.08 var(--display-font); letter-spacing: -0.05em; margin: 10px 0; }
+.intro, .hint { color: var(--muted); line-height: 1.5; }
+form { display: grid; gap: 16px; margin-top: 24px; }
+.field { display: grid; gap: 6px; }
+label { color: var(--forest); font-weight: 650; }
+[aria-invalid="true"] { border-color: #922a1c; }
+input, select, textarea { width: 100%; min-height: 48px; border: 1px solid #78877c; border-radius: 10px; background: white; color: var(--charcoal); padding: 10px 12px; font: 16px var(--body-font); }
+textarea { resize: vertical; }
+.error { color: #922a1c; font-size: 14px; margin: 0; }
+.hint { font-size: 14px; margin: 0; }
+button:disabled { opacity: 0.65; cursor: wait; }
+.confirmation { display: grid; gap: 14px; }
+.reference { overflow-wrap: anywhere; color: var(--forest); }
+
+.back { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-right: 8px; }
+.back svg { width: 21px; height: 21px; flex: none; }
+.back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.required-mark { color: #922a1c; }

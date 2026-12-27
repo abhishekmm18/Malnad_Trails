@@ -1,0 +1,24 @@
+.adventures { background: #fff; padding-block: clamp(36px, 6vw, 90px); }
+.adventure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+.adventure-card { border: 1px solid #183c3026; border-radius: 18px; overflow: hidden; background: #fff; }
+.photo { position: relative; aspect-ratio: 1.7; overflow: hidden; background: var(--forest); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
+.caption { position: absolute; bottom: 8px; right: 8px; background: #183c30dd; color: white; padding: 5px 8px; border-radius: 5px; font-size: 11px; }
+.copy { padding: clamp(18px, 2vw, 28px); display: grid; gap: 10px; }
+.location { color: #78572f; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h3 { font: 600 clamp(26px, 2.4vw, 38px)/1.12 var(--display-font); color: var(--forest); letter-spacing: -.04em; }
+.copy p:not(.location) { color: var(--muted); line-height: 1.5; }
+.price { color: var(--forest); font-weight: 750; font-size: 23px; }
+
+.copy .button { justify-self: start; margin-top: 4px; }
+@media (max-width: 600px) {
+  .adventure-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .adventure-card { flex: 0 0 100%; scroll-snap-align: start; }
+  .copy .button { width: 100%; }
+}
+
+ .price-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; line-height: 1.2; }
+.price-line strong { color: var(--forest); font-size: 26px; font-weight: 750; }
+.price-line del { color: #68736b; font-size: 16px; font-weight: 500; }
+.copy .price-caption { margin-top: 4px; font-size: 14px; font-weight: 500; }
+.discount { display: inline-flex; align-items: center; background: #dcebd9; color: #234a2c; border-radius: 999px; padding: 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }

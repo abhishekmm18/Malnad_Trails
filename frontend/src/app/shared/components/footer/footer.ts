@@ -2,12 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { creditedImages } from '../../../core/config/media.config';
 import { navigation } from '../../data/navigation';
-import { BrandMark } from '../brand-mark/brand-mark';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, BrandMark],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.html',
   styleUrl: './footer.css',

@@ -1,0 +1,33 @@
+@if (active(); as slide) {
+  <section class="gallery" aria-label="Adventure media gallery">
+    <figure>
+      @if (slide.kind === 'image') {
+        <img [src]="slide.image.src" [alt]="slide.image.alt" [attr.fetchpriority]="activeIndex() === 0 ? 'high' : null" />
+      } @else {
+        @if (videoLoaded()) {
+          <video controls playsinline preload="none" [poster]="slide.video.poster.src" [attr.aria-label]="slide.video.title">
+            <source [src]="slide.video.src" type="video/mp4" />
+            @if (slide.video.captions) {
+              <track kind="captions" [src]="slide.video.captions" srclang="en" label="English" />
+            }
+          </video>
+        } @else {
+          <button class="video-poster" type="button" (click)="videoLoaded.set(true)" [attr.aria-label]="'Load video: ' + slide.video.title">
+            <img [src]="slide.video.poster.src" [alt]="slide.video.poster.alt" />
+            <span>Load video</span>
+          </button>
+        }
+      }
+      @if (illustrative() && slide.kind === 'image') {
+        <figcaption>Malnad landscape · illustrative photograph</figcaption>
+      }
+    </figure>
+    @if (slides().length > 1) {
+      <div class="controls">
+        <button type="button" (click)="move(-1)" aria-label="Previous media">Previous</button>
+        <span aria-live="polite">{{ activeIndex() + 1 }} / {{ slides().length }}</span>
+        <button type="button" (click)="move(1)" aria-label="Next media">Next</button>
+      </div>
+    }
+  </section>
+}

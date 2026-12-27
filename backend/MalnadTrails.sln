@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MalnadTrails.Domain", "Maln
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MalnadTrails.Infrastructure", "MalnadTrails.Infrastructure\MalnadTrails.Infrastructure.csproj", "{B17B45E8-B789-4E0A-B0E8-10398713BE6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MalnadTrails.Application.Tests", "MalnadTrails.Application.Tests\MalnadTrails.Application.Tests.csproj", "{5DE6368C-247C-4870-ADE8-4D1C0516047C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MalnadTrails.API.Tests", "MalnadTrails.API.Tests\MalnadTrails.API.Tests.csproj", "{1862933C-E8A5-4E18-8E3F-A373E515D43E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +73,30 @@ Global
 		{B17B45E8-B789-4E0A-B0E8-10398713BE6F}.Release|x64.Build.0 = Release|Any CPU
 		{B17B45E8-B789-4E0A-B0E8-10398713BE6F}.Release|x86.ActiveCfg = Release|Any CPU
 		{B17B45E8-B789-4E0A-B0E8-10398713BE6F}.Release|x86.Build.0 = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|x64.Build.0 = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Debug|x86.Build.0 = Debug|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|x64.ActiveCfg = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|x64.Build.0 = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|x86.ActiveCfg = Release|Any CPU
+		{5DE6368C-247C-4870-ADE8-4D1C0516047C}.Release|x86.Build.0 = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|x64.Build.0 = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Debug|x86.Build.0 = Debug|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|x64.ActiveCfg = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|x64.Build.0 = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|x86.ActiveCfg = Release|Any CPU
+		{1862933C-E8A5-4E18-8E3F-A373E515D43E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

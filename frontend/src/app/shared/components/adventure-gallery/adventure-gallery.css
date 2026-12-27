@@ -1,0 +1,10 @@
+.gallery { overflow: hidden; border-radius: 18px; background: var(--forest); }
+figure { position: relative; margin: 0; }
+img, video, .video-poster { display: block; width: 100%; aspect-ratio: 2.1; object-fit: cover; object-position: center 65%; }
+.video-poster { position: relative; border: 0; cursor: pointer; padding: 0; }
+.video-poster span, figcaption { position: absolute; bottom: 10px; background: #183c30e8; color: white; border-radius: 5px; padding: 6px 10px; font-size: 12px; }
+.video-poster span { left: 10px; }
+figcaption { right: 10px; }
+.controls { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; color: white; }
+.controls button { min-height: 44px; padding: 8px 14px; border: 1px solid #f4f0e680; border-radius: 8px; cursor: pointer; }
+@media (max-width: 760px) { img, video, .video-poster { aspect-ratio: 1.55; } }

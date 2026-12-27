@@ -83,3 +83,5 @@ summary {
     flex-direction: column;
   }
 }
+
+.footer-logo { display: block; width: 180px; height: auto; background: #f4f0e6; border-radius: 10px; padding: 6px; }

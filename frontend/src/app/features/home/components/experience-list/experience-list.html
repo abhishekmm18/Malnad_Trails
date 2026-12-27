@@ -22,6 +22,7 @@
           <p class="eyebrow">Experience guide</p>
           <h3 id="detail-title">{{ experience.title }}</h3>
           <p>{{ experience.details }}</p>
+          <a class="button button-earth" routerLink="/enquiry" [queryParams]="{ experience: experience.id }">Enquire about this experience</a>
         </div>
         <a
           class="detail-close"

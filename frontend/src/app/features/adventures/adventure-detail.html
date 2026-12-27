@@ -1,0 +1,66 @@
+<app-navbar />
+<main class="detail-page">
+  <div class="section-shell detail-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li class="home-crumb"><a routerLink="/">Home</a></li>
+        <li class="adventures-crumb">
+          <a routerLink="/" fragment="experiences">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="desktop-label">Adventures</span><span class="mobile-label">Back to adventures</span>
+          </a>
+        </li>
+        @if (adventure(); as trip) { <li class="current-crumb" aria-current="page">{{ trip.name }}</li> }
+      </ol>
+    </nav>
+    @if (adventure(); as trip) {
+      <header>
+        <p class="eyebrow"><span class="eyebrow-line"></span> {{ trip.location }}</p>
+        <h1>{{ trip.name }}</h1>
+        <p>{{ trip.description }}</p>
+      </header>
+      <app-adventure-gallery [images]="trip.images" [videos]="trip.videos" [illustrative]="trip.imageIsIllustrative" />
+      <div class="detail-grid">
+        <div>
+          <section>
+            <h2>Adventure highlights</h2>
+            <p>Up to {{ trip.maxSeatedPassengers }} seated passengers per jeep.</p>
+            <ul class="highlights">
+              @for (highlight of trip.highlights; track highlight) { <li>{{ highlight }}</li> }
+            </ul>
+          </section>
+          <section>
+            <h2>Your journey</h2>
+            <ol class="itinerary">
+              @for (step of trip.itinerary; track step.title) {
+                <li><h3>{{ step.title }}</h3><p>{{ step.description }}</p></li>
+              }
+            </ol>
+          </section>
+        </div>
+        <aside class="price-panel">
+          <p class="eyebrow">Base camp price</p>
+          <div class="price-line">
+            @if (trip.discountedPrice; as discounted) {
+              <del aria-label="Regular price">₹{{ trip.basePrice | number }}</del>
+              <strong aria-label="Discounted price">₹{{ discounted | number }}</strong>
+              <span class="discount">{{ (100 * (trip.basePrice - discounted) / trip.basePrice) | number:'1.0-1' }}% off</span>
+            } @else {
+              <strong>₹{{ trip.basePrice | number }}</strong>
+            }
+          </div>
+          <p class="price-caption">For the whole jeep</p>
+          <p>Resort pickup charges vary with distance. Confirm the pickup point, vehicle and route availability during enquiry.</p>
+          <a class="button button-earth" routerLink="/enquiry"
+            [queryParams]="{ experience: trip.slug, adventure: trip.slug }">Enquire now</a>
+        </aside>
+      </div>
+    } @else {
+      <h1>Adventure not found</h1>
+      <a class="button button-earth" routerLink="/" fragment="experiences">Browse adventures</a>
+    }
+  </div>
+</main>
+<app-footer />

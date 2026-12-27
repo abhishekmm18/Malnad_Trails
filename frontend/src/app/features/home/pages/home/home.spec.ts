@@ -8,25 +8,14 @@ describe('Home page', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
-  it('renders the four experience links', async () => {
+  it('shows Gavi Betta and opens its details', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/');
-    const page = harness.routeNativeElement;
-    expect(page?.querySelector('h1')?.textContent).toContain('Beyond the Roads.');
-    expect(page?.querySelectorAll('app-experience-card').length).toBe(4);
-    expect(page?.querySelector('app-experience-card a')?.getAttribute('href')).toContain(
-      'experience=jeep-adventures',
-    );
-  });
-
-  it('shows the selected experience and ignores unknown IDs', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/?experience=jeep-adventures#experience-details');
-    expect(harness.routeNativeElement?.querySelector('#detail-title')?.textContent).toContain(
-      'Jeep Adventures',
-    );
-    await harness.navigateByUrl('/?experience=unknown#experience-details');
-    expect(harness.routeNativeElement?.querySelector('#detail-title')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Beyond the Roads.');
+    expect(harness.routeNativeElement?.querySelector('app-adventure-list a')?.getAttribute('href')).toContain('/adventures/gavi-betta');
+    await harness.navigateByUrl('/adventures/gavi-betta');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Gavi Betta');
+    expect(harness.routeNativeElement?.querySelector('.price-panel')?.textContent).toContain('whole jeep');
   });
 
   it('opens and closes mobile navigation', async () => {
