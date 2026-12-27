@@ -1,0 +1,28 @@
+@if (videos().length) {
+  <section class="section-shell gallery" aria-labelledby="video-title">
+    <p class="eyebrow"><span class="eyebrow-line"></span> From the trail</p>
+    <h2 id="video-title">Adventure Videos</h2>
+    <div class="video-grid">
+      @for (video of videos(); track video.src) {
+        <article>
+          @if (loaded().has(video.src)) {
+            <video controls playsinline preload="none" [poster]="video.poster.src" [attr.aria-label]="video.title">
+              <source [src]="video.src" type="video/mp4" />
+              @if (video.captions) {
+                <track kind="captions" [src]="video.captions" srclang="en" label="English" />
+              }
+              Your browser does not support MP4 playback.
+            </video>
+          } @else {
+            <button type="button" class="poster" (click)="load(video.src)" [attr.aria-label]="'Load video: ' + video.title">
+              <img [src]="video.poster.src" [alt]="video.poster.alt" loading="lazy" />
+              <span>Load video</span>
+            </button>
+          }
+          <h3>{{ video.title }}</h3>
+          <p>{{ video.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+}

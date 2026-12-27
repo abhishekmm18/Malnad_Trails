@@ -1,0 +1,24 @@
+<article class="experience-card">
+  <div class="image-wrap">
+    <img
+      [src]="experience().photo.src"
+      [alt]="experience().photo.alt"
+      loading="lazy"
+      width="1000"
+      height="750"
+    />
+  </div>
+  <div class="card-content">
+    <h3>{{ experience().title }}</h3>
+    <p>{{ experience().description }}</p>
+    <a
+      class="text-link"
+      routerLink="/"
+      [queryParams]="{ experience: experience().id }"
+      fragment="experience-details"
+      [attr.aria-label]="'Explore ' + experience().title"
+    >
+      Explore <app-site-icon name="arrow" />
+    </a>
+  </div>
+</article>

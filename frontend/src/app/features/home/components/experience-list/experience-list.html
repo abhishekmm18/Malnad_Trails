@@ -1,0 +1,38 @@
+<section id="experiences" class="experience-section" aria-labelledby="experiences-title">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Explore the outdoors</p>
+        <h2 id="experiences-title">Discover Our Experiences</h2>
+      </div>
+      <p class="section-intro">
+        From winding roads to quiet hilltops, find your own way into Malnad.
+      </p>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to explore <span>→</span></p>
+    <div class="experience-grid grid" tabindex="0" aria-label="Experience cards">
+      @for (item of items; track item.id) {
+      <app-experience-card [experience]="item" />
+      }
+    </div>
+    <div id="experience-details" class="details-anchor">
+      @if (selected(); as experience) {
+      <aside #detail class="experience-detail" tabindex="-1" aria-labelledby="detail-title">
+        <div>
+          <p class="eyebrow">Experience guide</p>
+          <h3 id="detail-title">{{ experience.title }}</h3>
+          <p>{{ experience.details }}</p>
+        </div>
+        <a
+          class="detail-close"
+          routerLink="/"
+          fragment="experiences"
+          aria-label="Close experience details"
+        >
+          <app-site-icon name="close" />
+        </a>
+      </aside>
+      }
+    </div>
+  </div>
+</section>

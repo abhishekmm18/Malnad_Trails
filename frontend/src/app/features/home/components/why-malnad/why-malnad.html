@@ -1,0 +1,28 @@
+<section id="about" class="why-section" aria-labelledby="why-title">
+  <div class="section-shell why-layout grid">
+    <div id="destinations" class="destination-panel">
+      <img [src]="photo.src" [alt]="photo.alt" loading="lazy" width="1000" height="750" />
+      <div class="destination-caption">
+        <p class="eyebrow">The region</p>
+        <h3>Malnad &amp; Sakleshpur</h3>
+        <p>Hill country shaped by forest, coffee and the Western Ghats.</p>
+      </div>
+    </div>
+    <div class="why-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Our approach</p>
+      <h2 id="why-title">Why MalnadTrails</h2>
+      <p class="why-intro">
+        A thoughtful way to discover the outdoors and plan with local context.
+      </p>
+      <div class="reasons-grid grid">
+        @for (reason of reasons; track reason.title) {
+        <div class="reason">
+          <span class="reason-icon"><app-site-icon [name]="reason.icon" /></span>
+          <h3>{{ reason.title }}</h3>
+          <p>{{ reason.text }}</p>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

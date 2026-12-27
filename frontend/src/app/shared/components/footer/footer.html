@@ -1,0 +1,50 @@
+<footer id="contact" class="site-footer">
+  <div class="section-shell">
+    <div class="footer-grid grid">
+      <div>
+        <a
+          class="footer-brand flex items-center"
+          routerLink="/"
+          fragment="home"
+          aria-label="MalnadTrails home"
+        >
+          <app-brand-mark /> <span>MalnadTrails</span>
+        </a>
+        <p class="footer-description">
+          A starting point for exploring the outdoor landscapes of Malnad and Sakleshpur.
+        </p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <ul>
+          @for (link of links; track link.fragment) {
+          <li><a routerLink="/" [fragment]="link.fragment">{{ link.label }}</a></li>
+          }
+        </ul>
+      </nav>
+      <div>
+        <h2>Get in touch</h2>
+        <p>Contact details coming soon.</p>
+        <p>Social channels coming soon.</p>
+      </div>
+      <div id="resorts">
+        <h2>Resorts &amp; stays</h2>
+        <p>Accommodation information will be shared here when available.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {{ year }} MalnadTrails</p>
+      <details class="credits">
+        <summary>Photo credits</summary>
+        <ul>
+          @for (photo of photos; track photo.src) {
+          <li>
+            <a [href]="photo.source">{{ photo.title }}</a> by {{ photo.author }} ·
+            <a [href]="photo.licenseUrl">{{ photo.license }}</a>
+          </li>
+          }
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>

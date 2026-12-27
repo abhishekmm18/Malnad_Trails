@@ -1,0 +1,46 @@
+<header class="site-header">
+  <div class="header-inner flex items-center justify-between">
+    <a
+      class="brand flex items-center"
+      routerLink="/"
+      fragment="home"
+      (click)="closeMenu()"
+      aria-label="MalnadTrails home"
+    >
+      <app-brand-mark />
+      <span>Malnad<span class="brand-accent">Trails</span></span>
+    </a>
+    <nav class="desktop-nav flex items-center" aria-label="Main navigation">
+      @for (link of links; track link.fragment) {
+      <a routerLink="/" [fragment]="link.fragment">{{ link.label }}</a>
+      }
+    </nav>
+    <a mat-flat-button class="nav-cta" routerLink="/" fragment="experiences">
+      Explore Experiences <app-site-icon name="arrow" />
+    </a>
+    <button
+      #toggleButton
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation' : 'Open navigation'"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <app-site-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+  </div>
+  <nav
+    id="mobile-navigation"
+    class="mobile-nav"
+    [hidden]="!menuOpen()"
+    aria-label="Mobile navigation"
+  >
+    @for (link of links; track link.fragment) {
+    <a routerLink="/" [fragment]="link.fragment" (click)="closeMenu()">{{ link.label }}</a>
+    }
+    <a class="mobile-cta" routerLink="/" fragment="experiences" (click)="closeMenu()">
+      Explore Experiences <app-site-icon name="arrow" />
+    </a>
+  </nav>
+</header>

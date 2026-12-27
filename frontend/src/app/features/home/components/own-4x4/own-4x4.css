@@ -1,0 +1,42 @@
+.own-section { padding-block: clamp(36px, 5vw, 80px); background: var(--cream); }
+.own-panel {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px clamp(24px, 5vw, 80px);
+  padding: clamp(24px, 4.5vw, 70px);
+  border-radius: 16px;
+  background: var(--forest);
+  color: white;
+}
+.eyebrow { color: #f3ddbb; margin-bottom: 12px; }
+h2 { max-width: 650px; }
+.intro { max-width: 58ch; color: #f4f0e6; line-height: 1.65; margin: 16px 0 22px; }
+.own-benefits { border-left: 1px solid #f4f0e640; padding-left: clamp(20px, 3vw, 46px); align-self: center; }
+.benefits-title { font: 500 clamp(22px, 2vw, 32px)/1.2 var(--display-font); color: #f3ddbb; }
+ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 11px; }
+li { display: flex; gap: 12px; align-items: baseline; }
+li span { color: var(--earth); font-weight: bold; }
+.pricing, .notice, .enquiry { grid-column: 1 / -1; }
+.pricing { border-top: 1px solid #f4f0e640; padding-top: 20px; color: #f4f0e6; line-height: 1.6; }
+.notice { color: #f3ddbb; font-size: 14px; }
+.enquiry { background: #f4f0e6; color: var(--charcoal); border-radius: 10px; padding: clamp(18px, 3vw, 36px); }
+h3 { font: 500 28px/1.2 var(--display-font); color: var(--forest); }
+.enquiry p { margin-block: 10px 16px; }
+form { display: grid; gap: 14px; max-width: 620px; }
+label { display: grid; gap: 5px; font-weight: 600; }
+input, textarea { border: 1px solid #728078; border-radius: 5px; background: white; color: var(--charcoal); padding: 10px; width: 100%; }
+form .button, .summary .button { justify-self: start; border-color: var(--forest); }
+.summary { display: grid; gap: 12px; margin-top: 20px; }
+.error { color: #922a1c; }
+@media (max-width: 800px) {
+  .own-panel { grid-template-columns: 1fr; }
+  .own-benefits { border-left: 0; border-top: 1px solid #f4f0e640; padding: 20px 0 0; }
+}
+
+@media (max-width: 600px) {
+  .own-section { padding-block: 26px; }
+  .own-panel { border-radius: 20px; gap: 16px; padding: 22px; }
+  .own-copy .button { width: 100%; border-radius: 12px; text-align: center; }
+  .own-benefits ul { gap: 9px; }
+  .notice { border-left: 3px solid var(--earth); padding-left: 12px; }
+}

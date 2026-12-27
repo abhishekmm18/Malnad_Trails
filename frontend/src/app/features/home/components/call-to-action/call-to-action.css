@@ -1,0 +1,24 @@
+.cta-section {
+  background: #e6e9da;
+  padding: clamp(32px, 4vw, 64px) 0;
+}
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+h2 {
+  margin: 0 0 8px;
+}
+p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+@media (max-width: 700px) {
+  .cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

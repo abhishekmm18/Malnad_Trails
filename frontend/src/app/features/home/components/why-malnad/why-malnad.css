@@ -1,0 +1,85 @@
+.why-section {
+  background: var(--forest);
+  color: var(--cream);
+  padding: clamp(48px, 6vw, 96px) 0;
+}
+.why-layout {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+.destination-panel {
+  border: 1px solid #f4f0e633;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.destination-panel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.destination-caption {
+  padding: clamp(20px, 2.5vw, 36px);
+}
+.destination-caption .eyebrow {
+  color: #e7aa73;
+  margin-bottom: 8px;
+}
+.destination-caption h3 {
+  font: 500 clamp(27px, 3vw, 43px)/1.1 var(--display-font);
+  letter-spacing: -0.04em;
+  margin: 0 0 10px;
+}
+.destination-caption p:last-child,
+.why-intro,
+.reason p {
+  color: #d7e1d6;
+  line-height: 1.55;
+}
+.why-copy > .eyebrow {
+  color: #efb77e;
+  margin-bottom: 12px;
+}
+.why-intro {
+  font-size: 17px;
+  margin: 12px 0 26px;
+  max-width: 48ch;
+}
+.reasons-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 30px;
+}
+.reason {
+  border-top: 1px solid #f4f0e638;
+  padding-top: 15px;
+}
+.reason-icon {
+  color: #efb77e;
+  font-size: 22px;
+  display: inline-flex;
+  margin-bottom: 8px;
+}
+.reason h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+.reason p {
+  font-size: 15px;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .why-layout {
+    grid-template-columns: 1fr;
+  }
+  .why-copy {
+    grid-row: 1;
+  }
+}
+@media (max-width: 480px) {
+  .reasons-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

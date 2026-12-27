@@ -1,0 +1,54 @@
+<section id="own-4x4" class="own-section" aria-labelledby="own-title">
+  <div class="section-shell">
+    <div class="own-panel">
+      <div class="own-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Guided experiences</p>
+        <h2 id="own-title">Got Your Own 4x4? Bring It Along.</h2>
+        <p class="intro">Already own a 4x4? Bring your vehicle and explore the beautiful off-road landscapes of Malnad with guidance from our local team.</p>
+        <button type="button" class="button button-earth" (click)="open.set(!open())"
+          [attr.aria-expanded]="open()" aria-controls="own-enquiry">
+          Enquire About Your 4x4 Adventure
+        </button>
+      </div>
+      <div class="own-benefits">
+        <p class="benefits-title">Your vehicle, our local guidance</p>
+        <ul>
+          @for (benefit of benefits; track benefit) {
+            <li><span aria-hidden="true">✓</span>{{ benefit }}</li>
+          }
+        </ul>
+      </div>
+      <p class="pricing">Customers pay separately for the guided experience. Charges depend on the route, duration, group size and arrangements. Pricing is communicated before booking confirmation. Only routes with confirmed access and applicable authorization can be offered.</p>
+      <p class="notice">Additional charges apply. Route availability, access permissions and pricing are confirmed during enquiry.</p>
+      <div id="own-enquiry" [hidden]="!open()" class="enquiry">
+        <h3>Prepare your enquiry</h3>
+        <p>Prepare a summary to share with the operator. This form does not send an enquiry.</p>
+        <form [formGroup]="form" (ngSubmit)="prepare()">
+          <label>Vehicle make and model
+            <input formControlName="vehicle" maxlength="100" required />
+          </label>
+          @if (form.controls.vehicle.touched && form.controls.vehicle.invalid) {
+            <p class="error">Enter your vehicle make and model.</p>
+          }
+          <label>Group size
+            <input type="number" formControlName="groupSize" min="1" max="100" step="1" required />
+          </label>
+          @if (form.controls.groupSize.touched && form.controls.groupSize.invalid) {
+            <p class="error">Enter a whole number between 1 and 100.</p>
+          }
+          <label>Preferred date (optional)<input type="date" formControlName="date" /></label>
+          <label>Trip preferences (optional)<textarea formControlName="notes" maxlength="500" rows="3"></textarea></label>
+          <button class="button button-earth" type="submit">Prepare summary</button>
+        </form>
+        @if (summary()) {
+          <div class="summary" aria-live="polite">
+            <label>Enquiry summary to copy
+              <textarea readonly rows="7" [value]="summary()"></textarea>
+            </label>
+            <button type="button" class="button" (click)="clearSummary()">Edit details</button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
