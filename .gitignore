@@ -1,0 +1,29 @@
+# Angular / npm
+node_modules/
+dist/
+.angular/
+coverage/
+*.log
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+TestResults/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pfx
+*.pem
+
+# Editors and OS
+.vscode/*.local.json
+.idea/
+.DS_Store
+Thumbs.db
