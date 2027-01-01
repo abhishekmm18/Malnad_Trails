@@ -34,7 +34,9 @@ h2 { color: var(--forest); font-size: clamp(28px, 3vw, 42px); margin-bottom: 14p
 .price-panel { background: white; border: 1px solid #183c3026; border-radius: 16px; padding: 22px; display: grid; gap: 12px; }
 .price-panel .amount { font-size: 34px; color: var(--forest); font-weight: 750; line-height: 1.15; }
 @media (max-width: 760px) {
-  .detail-grid { grid-template-columns: 1fr; gap: 12px; }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .detail-shell, header { min-width: 0; }
+  h1 { font-size: clamp(32px, 9vw, 42px); line-height: 1.08; overflow-wrap: anywhere; }
   .price-panel { grid-row: 1; }
   .cover img { aspect-ratio: 1.55; }
 }

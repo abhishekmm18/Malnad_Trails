@@ -1,8 +1,8 @@
 .adventures { background: #fff; padding-block: clamp(36px, 6vw, 90px); }
 .adventure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
 .adventure-card { border: 1px solid #183c3026; border-radius: 18px; overflow: hidden; background: #fff; }
-.photo { position: relative; aspect-ratio: 1.7; overflow: hidden; background: var(--forest); }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
+.photo { display: block; cursor: pointer; position: relative; aspect-ratio: 1.7; overflow: hidden; background: var(--forest); }
+.photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
 .caption { position: absolute; bottom: 8px; right: 8px; background: #183c30dd; color: white; padding: 5px 8px; border-radius: 5px; font-size: 11px; }
 .copy { padding: clamp(18px, 2vw, 28px); display: grid; gap: 10px; }
 .location { color: #78572f; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -22,3 +22,28 @@ h3 { font: 600 clamp(26px, 2.4vw, 38px)/1.12 var(--display-font); color: var(--f
 .price-line del { color: #68736b; font-size: 16px; font-weight: 500; }
 .copy .price-caption { margin-top: 4px; font-size: 14px; font-weight: 500; }
 .discount { display: inline-flex; align-items: center; background: #dcebd9; color: #234a2c; border-radius: 999px; padding: 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+
+.photo:focus-visible { outline: 3px solid #eebc69; outline-offset: -3px; }
+
+.card-navigation { display: none; }
+@media (max-width: 600px) {
+  .adventure-grid {
+    gap: 14px;
+    padding-bottom: 10px;
+    padding-right: 14%;
+    scrollbar-width: thin;
+    scroll-padding-inline: 0;
+  }
+  .adventure-card { flex: 0 0 86%; min-width: 0; }
+  .card-navigation { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .card-navigation > button {
+    width: 38px; height: 38px; border: 1px solid #183c3040; border-radius: 50%;
+    background: white; color: var(--forest); font-size: 26px; cursor: pointer;
+  }
+  .card-navigation button:disabled { opacity: .4; cursor: default; }
+  .card-dots { display: flex; align-items: center; gap: 2px; }
+  .card-dot { width: 26px; height: 36px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+  .card-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #aab7ab; }
+  .card-dot.active::after { background: var(--forest); width: 10px; height: 10px; }
+  .card-navigation span { width: 100%; text-align: center; font-size: 13px; color: var(--muted); }
+}

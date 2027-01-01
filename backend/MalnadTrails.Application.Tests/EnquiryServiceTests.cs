@@ -26,6 +26,12 @@ public sealed class EnquiryServiceTests
     }
 
     [Fact]
+    public void HiddenPeaksIsAnAvailableExperience()
+    {
+        Assert.Empty(EnquiryService.Validate(ValidRequest with { Experience = "hidden-peaks" }));
+    }
+
+    [Fact]
     public void OwnVehicleRequiresVehicleDetails()
     {
         var request = ValidRequest with { Experience = "own-4x4" };

@@ -1,33 +1,121 @@
-@if (active(); as slide) {
+@if (featured(); as slide) {
   <section class="gallery" aria-label="Adventure media gallery">
-    <figure>
-      @if (slide.kind === 'image') {
-        <img [src]="slide.image.src" [alt]="slide.image.alt" [attr.fetchpriority]="activeIndex() === 0 ? 'high' : null" />
-      } @else {
-        @if (videoLoaded()) {
-          <video controls playsinline preload="none" [poster]="slide.video.poster.src" [attr.aria-label]="slide.video.title">
-            <source [src]="slide.video.src" type="video/mp4" />
-            @if (slide.video.captions) {
-              <track kind="captions" [src]="slide.video.captions" srclang="en" label="English" />
-            }
-          </video>
-        } @else {
-          <button class="video-poster" type="button" (click)="videoLoaded.set(true)" [attr.aria-label]="'Load video: ' + slide.video.title">
-            <img [src]="slide.video.poster.src" [alt]="slide.video.poster.alt" />
-            <span>Load video</span>
-          </button>
+    <div class="mosaic" [class.single]="!otherTiles().length">
+      <div class="featured" (touchstart)="startTouch($event)" (touchend)="endTouch($event, false)">
+        <button type="button" class="tile featured-tile" (click)="open(slides().indexOf(slide), $event)"
+          [attr.aria-label]="'Open ' + title(slide)">
+          <img [src]="poster(slide).src" alt="" fetchpriority="high" />
+          @if (slide.kind === 'video') { <span class="play-badge">&#9654; Video</span> }
+          @if (illustrative() && slide.kind === 'image') { <span class="illustrative">Illustrative photo</span> }
+        </button>
+        @if (slides().length > 1) {
+          <div class="mobile-controls">
+            <button type="button" (click)="moveFeatured(-1)" aria-label="Previous media">&#8249;</button>
+            <span aria-live="polite">{{ slides().indexOf(slide) + 1 }} / {{ slides().length }}</span>
+            <button type="button" (click)="moveFeatured(1)" aria-label="Next media">&#8250;</button>
+          </div>
         }
-      }
-      @if (illustrative() && slide.kind === 'image') {
-        <figcaption>Malnad landscape · illustrative photograph</figcaption>
-      }
-    </figure>
-    @if (slides().length > 1) {
-      <div class="controls">
-        <button type="button" (click)="move(-1)" aria-label="Previous media">Previous</button>
-        <span aria-live="polite">{{ activeIndex() + 1 }} / {{ slides().length }}</span>
-        <button type="button" (click)="move(1)" aria-label="Next media">Next</button>
       </div>
-    }
+      @for (item of otherTiles(); track item.index) {
+        <button type="button" class="tile side-tile" (click)="open(item.index, $event)"
+          [attr.aria-label]="'Open ' + title(item.slide)">
+          <img [src]="poster(item.slide).src" alt="" loading="lazy" />
+          @if (item.slide.kind === 'video') { <span class="play-badge">&#9654; Video</span> }
+        </button>
+      }
+    </div>
+    <button type="button" class="view-all" (click)="open(0, $event)">
+      View all photos &amp; videos <span>({{ slides().length }})</span>
+    </button>
   </section>
 }
+
+<dialog #viewer class="viewer" aria-labelledby="gallery-title" (close)="onClose()"
+  (click)="onBackdrop($event)" (keydown)="onKeydown($event)">
+  <div class="viewer-content" [class.video-mode]="playing()">
+    <header class="viewer-header">
+      <h2 id="gallery-title" [class.visually-hidden]="playing()">{{ playing() ? 'Video' : 'Adventure gallery' }}</h2>
+      <div class="header-actions">
+        @if (playing()) {
+          <button type="button" class="close icon-button" (click)="backToGallery()" aria-label="Back to gallery" title="Back to gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+          </button>
+        }
+        <button type="button" class="close icon-button" (click)="close()" autofocus aria-label="Close gallery" title="Close gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    @if (isOpen()) {
+    @if (selected(); as slide) {
+      <div class="stage" (touchstart)="startTouch($event)" (touchend)="endTouch($event, true)">
+        @if (slide.kind === 'image') {
+          <img [src]="slide.image.src" [alt]="slide.image.alt" />
+        } @else if (playing()) {
+          <div #playerShell class="video-player" (fullscreenchange)="syncFullscreen()">
+            <video #player tabindex="-1" autoplay muted [muted]="true" playsinline preload="metadata" [src]="slide.video.src + '?silent=1'"
+              [poster]="slide.video.poster.src" [attr.aria-label]="slide.video.title"
+              (loadedmetadata)="updatePlayback()" (durationchange)="updatePlayback()" (timeupdate)="updatePlayback()"
+              (play)="updatePlayback()" (pause)="updatePlayback()" (ended)="updatePlayback()">
+              @if (slide.video.captions) {
+                <track kind="captions" [src]="slide.video.captions" srclang="en" label="English" />
+              }
+            </video>
+            <div class="playback-controls">
+              <button type="button" class="icon-button" (click)="togglePlayback()"
+                [attr.aria-label]="isPlaying() ? 'Pause' : 'Play'" [title]="isPlaying() ? 'Pause' : 'Play'">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  @if (isPlaying()) { <path d="M9 5v14M15 5v14" /> }
+                  @else { <path class="filled" d="m8 5 11 7-11 7z" /> }
+                </svg>
+              </button>
+              <input type="range" min="0" [max]="duration() || 1" step="0.1" [value]="elapsed()"
+                aria-label="Video progress" [attr.aria-valuetext]="formatTime(elapsed()) + ' of ' + formatTime(duration())"
+                (input)="seek($event)" />
+              <span class="time">{{ formatTime(elapsed()) }} / {{ formatTime(duration()) }}</span>
+              <button type="button" class="icon-button" (click)="fullscreen()"
+                [attr.aria-label]="isFullscreen() ? 'Exit full screen' : 'Full screen'"
+                [title]="isFullscreen() ? 'Exit full screen' : 'Full screen'">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  @if (isFullscreen()) { <path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5" /> }
+                  @else { <path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" /> }
+                </svg>
+              </button>
+            </div>
+          </div>
+        } @else {
+          <button type="button" class="stage-play" (click)="play()" [attr.aria-label]="'Play ' + slide.video.title">
+            <img [src]="slide.video.poster.src" alt="" />
+            <span class="poster-play-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="filled" d="m8 5 11 7-11 7z" /></svg>
+            </span>
+          </button>
+        }
+      </div>
+      @if (playing()) {
+        <div class="player-actions">
+          <span>{{ title(slide) }}</span>
+          @if (fullscreenNotice()) { <p role="status">{{ fullscreenNotice() }}</p> }
+        </div>
+      } @else {
+      <div class="viewer-controls">
+        <button type="button" (click)="select((selectedIndex() + slides().length - 1) % slides().length)"
+          [disabled]="slides().length < 2" aria-label="Previous gallery item">&#8249; Previous</button>
+        <span aria-live="polite">{{ title(slide) }} &middot; {{ selectedIndex() + 1 }} / {{ slides().length }}</span>
+        <button type="button" (click)="select((selectedIndex() + 1) % slides().length)"
+          [disabled]="slides().length < 2" aria-label="Next gallery item">Next &#8250;</button>
+      </div>
+      <div class="thumbnails" aria-label="Gallery items">
+        @for (item of slides(); track $index) {
+          <button type="button" class="tile thumbnail" (click)="select($index)"
+            [attr.aria-label]="'Show ' + title(item)" [attr.aria-pressed]="selectedIndex() === $index">
+            <img [src]="poster(item).src" alt="" loading="lazy" />
+            @if (item.kind === 'video') { <span class="play-badge">&#9654; Video</span> }
+          </button>
+        }
+      </div>
+      }
+    }
+    }
+  </div>
+</dialog>

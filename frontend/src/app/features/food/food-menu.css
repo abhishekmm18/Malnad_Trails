@@ -1,0 +1,10 @@
+.menu-page { padding: clamp(24px, 5vw, 70px) 0; background: var(--cream); color: var(--forest); }
+h1 { font: 600 clamp(36px, 5vw, 68px) var(--display-font); margin: 18px 0; }
+p { line-height: 1.6; }
+.notice, .cart, .empty { margin: 20px 0; padding: 20px; background: white; border-radius: 12px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.dish { overflow: hidden; border-radius: 14px; background: white; }
+.dish img { width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.dish-copy { padding: 16px; display: grid; gap: 8px; }
+.quantity { display: flex; gap: 12px; align-items: center; }
+.quantity button { width: 40px; height: 40px; border: 1px solid var(--forest); border-radius: 8px; cursor: pointer; }

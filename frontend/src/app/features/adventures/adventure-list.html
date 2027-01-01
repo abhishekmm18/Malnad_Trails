@@ -7,21 +7,26 @@
       </div>
       <p class="section-intro">Find a place to explore with your own group.</p>
     </div>
-    <div class="adventure-grid">
+    <div class="adventure-grid" #cardGrid (scroll)="updateActiveCard(cardGrid)">
       @for (adventure of adventures; track adventure.slug) {
         <article class="adventure-card">
-          <div class="photo">
+          <a class="photo" [routerLink]="['/adventures', adventure.slug]" [attr.aria-label]="'Explore ' + adventure.name">
             <img [src]="adventure.images[0].src" [alt]="adventure.images[0].alt" loading="lazy" />
             @if (adventure.imageIsIllustrative) { <span class="caption">Malnad landscape · illustrative</span> }
-          </div>
+          </a>
           <div class="copy">
             <p class="location">{{ adventure.location }}</p>
             <h3>{{ adventure.name }}</h3>
             <p>{{ adventure.description }}</p>
-            <p class="capacity">Up to {{ adventure.maxSeatedPassengers }} passengers per jeep</p>
+            @if (adventure.maxSeatedPassengers) { <p class="capacity">Up to {{ adventure.maxSeatedPassengers }} passengers per jeep</p> }
+            @if (adventure.pickupGroupSize) { <p class="capacity">Mahindra Bolero Pik-Up available for groups up to {{ adventure.pickupGroupSize }} members. Enquire for arrangements.</p> }
             <div class="price">
               <div class="price-line">
-                @if (adventure.discountedPrice; as discounted) {
+                @if (adventure.ownVehicle) {
+                  <strong>Starting from ₹{{ adventure.basePrice | number }}</strong>
+                } @else if (adventure.maxPrice) {
+                  <strong>Starting from ₹{{ adventure.basePrice | number }} · Up to ₹{{ adventure.maxPrice | number }}</strong>
+                } @else if (adventure.discountedPrice; as discounted) {
                   <del aria-label="Regular price">₹{{ adventure.basePrice | number }}</del>
                   <strong aria-label="Discounted price">₹{{ discounted | number }}</strong>
                   <span class="discount">{{ (100 * (adventure.basePrice - discounted) / adventure.basePrice) | number:'1.0-1' }}% off</span>
@@ -29,12 +34,31 @@
                   <strong>₹{{ adventure.basePrice | number }}</strong>
                 }
               </div>
-              <p class="price-caption">Per jeep from base camp</p>
+              @if (adventure.ownVehicle) {
+                <p class="price-caption">Price varies by place and duration. Towing and other expenses at actual cost.</p>
+              } @else if (adventure.maxPrice) {
+                <p class="price-caption">Per jeep · {{ adventure.priceGroupSize }}</p>
+              } @else {
+                <p class="price-caption">Per jeep from base camp</p>
+              }
             </div>
             <a class="button button-earth" [routerLink]="['/adventures', adventure.slug]">Explore details <span aria-hidden="true">→</span></a>
           </div>
         </article>
       }
+      <app-food-card />
     </div>
+    <nav class="card-navigation" aria-label="Browse adventure cards">
+      <button type="button" (click)="moveToCard(cardGrid, activeCard() - 1)" [disabled]="activeCard() === 0" aria-label="Previous card">‹</button>
+      <div class="card-dots">
+        @for (index of cardIndexes; track index) {
+          <button type="button" class="card-dot" [class.active]="activeCard() === index"
+            [attr.aria-label]="'Show card ' + (index + 1)" [attr.aria-current]="activeCard() === index ? 'true' : null"
+            (click)="moveToCard(cardGrid, index)"></button>
+        }
+      </div>
+      <button type="button" (click)="moveToCard(cardGrid, activeCard() + 1)" [disabled]="activeCard() === cardIndexes.length - 1" aria-label="Next card">›</button>
+      <span>Swipe to explore</span>
+    </nav>
   </div>
 </section>

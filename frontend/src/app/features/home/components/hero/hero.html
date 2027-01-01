@@ -1,5 +1,9 @@
-<section id="home" class="hero" aria-labelledby="hero-title">
-  <img class="hero-image" [src]="photo.src" [alt]="photo.alt" fetchpriority="high" width="1568" height="1003" />
+<section id="home" class="hero" [class.has-slides]="images().length > 1" aria-labelledby="hero-title">
+  @for (image of [photo()]; track image.src) {
+    <img class="hero-image" [src]="image.src" [attr.srcset]="image.srcSet ?? null" sizes="100vw"
+      [alt]="image.alt" [style.--hero-mobile-position]="image.mobilePosition ?? null" [style.--hero-position]="image.position ?? null"
+      [attr.fetchpriority]="index() === 0 ? 'high' : 'auto'" width="1920" height="1080" />
+  }
   <span class="hero-location" aria-hidden="true">Malnad, Karnataka</span>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-inner section-shell">
@@ -13,4 +17,14 @@
       </div>
     </div>
   </div>
+  @if (images().length > 1) {
+    <div class="hero-controls" aria-label="Homepage photos">
+      <button type="button" (click)="move(-1)" aria-label="Previous photo">&#8249;</button>
+      <span>{{ index() + 1 }} / {{ images().length }}</span>
+      <button type="button" (click)="move(1)" aria-label="Next photo">&#8250;</button>
+      <button type="button" (click)="toggleRotation()" [attr.aria-label]="stopped() ? 'Play slideshow' : 'Pause slideshow'">
+        {{ stopped() ? 'Play' : 'Pause' }}
+      </button>
+    </div>
+  }
 </section>

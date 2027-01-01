@@ -26,7 +26,8 @@
         <div>
           <section>
             <h2>Adventure highlights</h2>
-            <p>Up to {{ trip.maxSeatedPassengers }} seated passengers per jeep.</p>
+            @if (trip.maxSeatedPassengers) { <p>Up to {{ trip.maxSeatedPassengers }} seated passengers per jeep.</p> }
+            @if (trip.pickupGroupSize) { <p>Mahindra Bolero Pik-Up available for groups up to {{ trip.pickupGroupSize }} members. Confirm vehicle and seating arrangements during enquiry.</p> }
             <ul class="highlights">
               @for (highlight of trip.highlights; track highlight) { <li>{{ highlight }}</li> }
             </ul>
@@ -41,9 +42,13 @@
           </section>
         </div>
         <aside class="price-panel">
-          <p class="eyebrow">Base camp price</p>
+          <p class="eyebrow">{{ trip.ownVehicle ? 'Trail price' : trip.maxPrice ? 'Destination price' : 'Base camp price' }}</p>
           <div class="price-line">
-            @if (trip.discountedPrice; as discounted) {
+            @if (trip.ownVehicle) {
+              <strong>Starting from ₹{{ trip.basePrice | number }}</strong>
+            } @else if (trip.maxPrice) {
+              <strong>Starting from ₹{{ trip.basePrice | number }} · Up to ₹{{ trip.maxPrice | number }}</strong>
+            } @else if (trip.discountedPrice; as discounted) {
               <del aria-label="Regular price">₹{{ trip.basePrice | number }}</del>
               <strong aria-label="Discounted price">₹{{ discounted | number }}</strong>
               <span class="discount">{{ (100 * (trip.basePrice - discounted) / trip.basePrice) | number:'1.0-1' }}% off</span>
@@ -51,8 +56,16 @@
               <strong>₹{{ trip.basePrice | number }}</strong>
             }
           </div>
-          <p class="price-caption">For the whole jeep</p>
-          <p>Resort pickup charges vary with distance. Confirm the pickup point, vehicle and route availability during enquiry.</p>
+          @if (trip.ownVehicle) {
+            <p class="price-caption">Price varies by destination and duration.</p>
+            <p>Towing and other additional expenses are charged at actual cost. Confirm the route and final price during enquiry.</p>
+          } @else if (trip.maxPrice) {
+            <p class="price-caption">Per jeep · {{ trip.priceGroupSize }}</p>
+            <p>Pricing depends on the destination. Confirm the route, availability and final price during enquiry.</p>
+          } @else {
+            <p class="price-caption">For the whole jeep</p>
+            <p>Resort pickup charges vary with distance. Confirm the pickup point, vehicle and route availability during enquiry.</p>
+          }
           <a class="button button-earth" routerLink="/enquiry"
             [queryParams]="{ experience: trip.slug, adventure: trip.slug }">Enquire now</a>
         </aside>

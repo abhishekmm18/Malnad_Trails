@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { media } from '../../../../core/config/media.config';
+import { regionPhoto } from '../../../../core/config/media.config';
 import { SiteIcon, SiteIconName } from '../../../../shared/components/site-icon/site-icon';
 
 @Component({
@@ -11,7 +11,7 @@ import { SiteIcon, SiteIconName } from '../../../../shared/components/site-icon/
   styleUrl: './why-malnad.css',
 })
 export class WhyMalnad {
-  protected readonly photo = media.images.scenic;
+  protected readonly photo = regionPhoto;
   protected readonly reasons: readonly { icon: SiteIconName; title: string; text: string }[] = [
     {
       icon: 'compass',

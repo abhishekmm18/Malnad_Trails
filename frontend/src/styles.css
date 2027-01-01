@@ -189,3 +189,5 @@ h2 {
     animation-iteration-count: 1 !important;
   }
 }
+
+body:has(app-adventure-gallery dialog[open]) { overflow: hidden; }

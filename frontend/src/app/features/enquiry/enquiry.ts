@@ -32,9 +32,9 @@ export class Enquiry {
   private readonly api = inject(EnquiryApi);
   private readonly route = inject(ActivatedRoute);
   protected readonly choices = [
-    { id: 'gavi-betta', label: 'Gavi Betta Jeep Adventure' },
-    { id: 'own-4x4', label: 'Bring Your Own 4x4' },
-    { id: 'special-malnadtrails-package', label: 'Special MalnadTrails Adventure Package' },
+    ...adventures.map(adventure => ({ id: adventure.slug, label: adventure.name })),
+    { id: 'malnad-food', label: 'Authentic Malnad Food' },
+    { id: 'special-malnadtrails-package', label: 'Special MalnadOfftrail Adventure Package' },
   ];
   protected readonly today = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -49,7 +49,7 @@ export class Enquiry {
       /^\d{4}-\d{2}-\d{2}$/.test(control.value) && control.value >= this.today ? null : { date: true }]],
     groupSize: [1, [Validators.required, Validators.min(1), Validators.max(100), Validators.pattern(/^\d+$/)]],
     vehicle: ['', [Validators.maxLength(100)]],
-    notes: ['', [Validators.maxLength(500)]],
+    notes: [(this.route.snapshot.queryParamMap.get('food') ?? '').slice(0, 400), [Validators.maxLength(500)]],
   });
   protected readonly sending = signal(false);
   protected readonly reference = signal('');

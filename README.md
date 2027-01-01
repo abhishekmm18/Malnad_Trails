@@ -1,6 +1,6 @@
-# MalnadTrails
+# MalnadOfftrail
 
-MalnadTrails is the development foundation for an adventure tourism and jeep safari booking platform in the Malnad and Sakleshpur regions of Karnataka, India.
+MalnadOfftrail is the development foundation for an adventure tourism and jeep safari booking platform in the Malnad and Sakleshpur regions of Karnataka, India.
 
 ## Stack
 

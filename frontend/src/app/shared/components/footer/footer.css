@@ -56,19 +56,6 @@ a:hover {
 .footer-bottom p {
   margin: 0;
 }
-.credits {
-  font-size: 14px;
-  color: #d1ddd1;
-}
-summary {
-  cursor: pointer;
-}
-.credits ul {
-  margin-top: 8px;
-}
-.credits a {
-  text-decoration: underline;
-}
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -84,4 +71,13 @@ summary {
   }
 }
 
-.footer-logo { display: block; width: 180px; height: auto; background: #f4f0e6; border-radius: 10px; padding: 6px; }
+.footer-emblem { display: block; width: 64px; height: 64px; flex: none; }
+.footer-wordmark { display: grid; line-height: 1.1; }
+.footer-accent { color: #a9c4a4; }
+.footer-wordmark small { font: 600 11px var(--body-font); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+
+.instagram-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #f4f0e655; border-radius: 10px; color: #f4f0e6; }
+.instagram-link:hover { background: #f4f0e620; }
+
+.phone-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
+.phone-link svg { flex: none; }

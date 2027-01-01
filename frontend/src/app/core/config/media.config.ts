@@ -1,4 +1,4 @@
-import { MediaImage, MediaVideo } from '../models/media.model';
+import { HeroImage, MediaImage, MediaVideo } from '../models/media.model';
 
 const root = 'assets/media';
 const hero: MediaImage = {
@@ -6,6 +6,37 @@ const hero: MediaImage = {
   alt: 'A red jeep on a trail through lush green hills beneath a misty sky',
   title: 'Malnad jeep adventure',
 };
+
+// Landscape photos come first, followed by landscape crops of portrait photos.
+function homePhoto(id: string, alt: string, mobilePosition = '50% 50%', width = 1920): HeroImage {
+  const root = `media/home/home-${id}`;
+  return {
+    src: `${root}.webp`,
+    srcSet: `${root}-960.webp 960w, ${root}.webp ${width}w`,
+    alt,
+    title: alt,
+    mobilePosition,
+  };
+}
+
+export const regionPhoto = homePhoto('8190', 'Jeep convoy beneath lush green mountain slopes');
+
+export const heroImages: readonly HeroImage[] = [
+  regionPhoto,
+  homePhoto('1962', 'Red jeep overlooking misty hills', '92% 50%'),
+  homePhoto('8191', 'A jeep on a fog-covered grassy ridge', '62% 50%'),
+  homePhoto('7067', 'A group gathered beside off-road jeeps on a hill trail'),
+  homePhoto('9146', 'Jeeps crossing a shallow forest stream', '42% 50%'),
+  homePhoto('1185', 'Clouds drifting over forested mountain ridges'),
+  homePhoto('0120', 'Trees and rolling green hills under monsoon clouds'),
+  { ...homePhoto('original', 'A red jeep on a trail through lush green hills beneath a misty sky', '60% 65%', 1568), position: 'center 68%' },
+  homePhoto('1350', 'A jeep climbing a rocky red-earth trail'),
+  homePhoto('1661', 'A line of jeeps on a wet forest road', '75% 50%'),
+  homePhoto('3646', 'Layers of misty mountains in warm evening light'),
+  homePhoto('4684', 'A visitor looking out across a wide hilltop view'),
+  homePhoto('7147', 'Jeeps on a narrow forest trail', '65% 50%', 1242),
+  homePhoto('7290', 'A red jeep and a convoy on a grassy ridge'),
+];
 
 export const media = {
   images: {

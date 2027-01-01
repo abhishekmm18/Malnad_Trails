@@ -1,7 +1,7 @@
 <section id="about" class="why-section" aria-labelledby="why-title">
   <div class="section-shell why-layout grid">
     <div id="destinations" class="destination-panel">
-      <img [src]="photo.src" [alt]="photo.alt" loading="lazy" width="1000" height="750" />
+      <img [src]="photo.src" [attr.srcset]="photo.srcSet" sizes="(max-width: 800px) 100vw, 45vw" [alt]="photo.alt" loading="lazy" width="1920" height="1080" />
       <div class="destination-caption">
         <p class="eyebrow">The region</p>
         <h3>Malnad &amp; Sakleshpur</h3>
@@ -10,7 +10,7 @@
     </div>
     <div class="why-copy">
       <p class="eyebrow"><span class="eyebrow-line"></span> Our approach</p>
-      <h2 id="why-title">Why MalnadTrails</h2>
+      <h2 id="why-title">Why MalnadOfftrail</h2>
       <p class="why-intro">
         A thoughtful way to discover the outdoors and plan with local context.
       </p>

@@ -15,3 +15,9 @@ export interface MediaVideo {
   readonly description: string;
   readonly captions?: string;
 }
+
+export interface HeroImage extends MediaImage {
+  readonly srcSet?: string;
+  readonly mobilePosition?: string;
+  readonly position?: string;
+}

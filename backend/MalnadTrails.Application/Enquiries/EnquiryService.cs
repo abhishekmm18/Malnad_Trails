@@ -14,7 +14,7 @@ public interface IEnquiryStore
 public sealed class EnquiryService(IEnquiryStore store)
 {
     private static readonly HashSet<string> Experiences =
-        ["gavi-betta", "special-malnadtrails-package", "jeep-adventures", "scenic-viewpoints", "nature-escapes", "coffee-estate-trails", "own-4x4"];
+        ["malnad-food", "gavi-betta", "hidden-peaks", "special-malnadtrails-package", "jeep-adventures", "scenic-viewpoints", "nature-escapes", "coffee-estate-trails", "own-4x4"];
 
     public static Dictionary<string, string[]> Validate(CreateEnquiry request)
     {

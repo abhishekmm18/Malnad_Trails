@@ -1,0 +1,45 @@
+<app-navbar />
+<main class="menu-page">
+  <div class="section-shell">
+    <a routerLink="/" fragment="experiences">← Back to experiences</a>
+    <h1>Malnad Menu</h1>
+    <p>Explore local vegetarian and non-vegetarian meals for your visit.</p>
+    <div class="notice">
+      <p>Please enquire in advance for timely preparation and delivery. Same day requests may take longer.</p>
+      <p>Our team will confirm availability and the final bill. A 25% advance payment is required to confirm the order before preparation begins.</p>
+    </div>
+    @if (items.length) {
+      <div class="menu-grid">
+        @for (item of items; track item.id) {
+          <article class="dish">
+            <img [src]="item.image" [alt]="item.name" loading="lazy" />
+            <div class="dish-copy">
+              <p>{{ item.category }}</p>
+              <h2>{{ item.name }}</h2>
+              <strong>₹{{ item.price | number }}</strong>
+              <div class="quantity">
+                <button type="button" (click)="change(item.id, -1)" [disabled]="!quantity(item.id)" [attr.aria-label]="'Remove ' + item.name">−</button>
+                <span>{{ quantity(item.id) }}</span>
+                <button type="button" (click)="change(item.id, 1)" [attr.aria-label]="'Add ' + item.name">+</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <section class="cart">
+        <h2>Your cart</h2>
+        @for (item of cart(); track item.id) {
+          <p>{{ item.name }} × {{ quantity(item.id) }} · ₹{{ item.price * quantity(item.id) | number }}</p>
+        }
+        <p>Total ₹{{ total() | number }} · 25% advance ₹{{ deposit() | number }}</p>
+        @if (cart().length) {
+          <a class="button button-earth" routerLink="/enquiry" [queryParams]="{ experience: 'malnad-food', food: summary() }">Request order confirmation</a>
+        }
+      </section>
+    } @else {
+      <p class="empty">The menu is being prepared. Contact us for available dishes and pricing.</p>
+      <a class="button button-earth" routerLink="/enquiry" [queryParams]="{ experience: 'malnad-food' }">Enquire about food</a>
+    }
+  </div>
+</main>
+<app-footer />
